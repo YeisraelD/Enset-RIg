@@ -436,14 +436,12 @@ function closeMemberProgress() {
 }
 
 function render() {
-  $("nav").innerHTML =
-    SITE.pages
-      .map(
-        ([id, label], i) =>
-          `<button type="button" class="tab-btn${i === 0 ? " active" : ""}" data-page="${id}" onclick="showPage('${id}')">${label}</button>`
-      )
-      .join("") +
-    `<a href="simulation.html" class="tab-btn no-underline" style="color:#C2703D;font-weight:600">2D Model</a>`;
+  $("nav").innerHTML = SITE.pages
+    .map(
+      ([id, label], i) =>
+        `<button type="button" class="tab-btn${i === 0 ? " active" : ""}" data-page="${id}" onclick="showPage('${id}')">${label}</button>`
+    )
+    .join("");
 
   $("stats").innerHTML = SITE.stats
     .map(
